@@ -291,7 +291,7 @@ function openModal(b) {
   $("bookModal")?.classList.remove("hidden");
 
   // оглавление
-  renderTOC(b.id).catch(() => {});
+  renderTOC(b.id).catch(() => { });
 }
 
 $("closeModal")?.addEventListener("click", () => $("bookModal")?.classList.add("hidden"));
@@ -477,3 +477,34 @@ $("saveChapterBtn")?.addEventListener("click", async () => {
   showView("catalog");
   await loadCatalog();
 })();
+const bookModal = document.getElementById("bookModal");
+const modalCard = bookModal?.querySelector(".modal-card");
+
+// закрытие по кнопке X
+document.getElementById("closeModal")?.addEventListener("click", () => {
+  bookModal?.classList.add("hidden");
+});
+
+// закрытие по клику на пустое место (фон)
+bookModal?.addEventListener("click", (e) => {
+  // если кликнули НЕ по карточке, а по фону — закрываем
+  if (modalCard && !modalCard.contains(e.target)) {
+    bookModal.classList.add("hidden");
+  }
+});
+
+// чтобы клики внутри карточки НЕ всплывали (на всякий)
+modalCard?.addEventListener("click", (e) => e.stopPropagation());
+
+// закрытие по Esc
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && bookModal && !bookModal.classList.contains("hidden")) {
+    bookModal.classList.add("hidden");
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.code === "Space" && bookModal && !bookModal.classList.contains("hidden")) {
+    e.preventDefault(); // чтобы не скроллило
+    bookModal.classList.add("hidden");
+  }
+});
