@@ -1,0 +1,602 @@
+:root {
+  --bg: #0b0d12;
+  --card: #121622;
+  --text: #e8ebf3;
+  --muted: #a4adbf;
+  --line: #242a3a;
+  --accent: #a78bfa;
+  /* мягкий лавандовый */
+  --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(1000px 600px at 20% 0%, #151d36 0%, var(--bg) 55%) fixed;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Плавные переходы */
+.view,
+.modal,
+.btn,
+.input,
+.tab,
+.card {
+  transition: all var(--transition);
+}
+
+/* Топбар */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 20px;
+  background: rgba(11, 13, 18, .85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  flex: 1;
+}
+
+.tab {
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.tab.active {
+  background: rgba(167, 139, 250, .15);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tab:hover:not(.active) {
+  background: rgba(255, 255, 255, .03);
+}
+
+.top-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+/* Контейнер — минималистично */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 16px;
+}
+
+/* Анимации вкладок */
+.view {
+  opacity: 1;
+  transform: translateY(0);
+  animation: fadeIn 0.5s ease-out;
+}
+
+.view.hidden {
+  display: none;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Кнопки и стикеры */
+.btn {
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.btn:hover {
+  background: rgba(255, 255, 255, .08);
+  transform: translateY(-1px);
+}
+
+.btn.primary {
+  background: rgba(167, 139, 250, .2);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn.primary:hover {
+  background: rgba(167, 139, 250, .3);
+}
+
+.btn.ghost {
+  background: transparent;
+  border: none;
+}
+
+/* Стикеры крупнее */
+#searchBtn,
+#addBookBtn,
+#prevBtn,
+#nextBtn,
+#backBtn {
+  min-width: 48px;
+  font-size: 1.4rem;
+}
+
+/* Формы — компактно */
+.input,
+textarea.input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(18, 22, 34, .75);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+
+.input:focus,
+textarea.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(167, 139, 250, .15);
+}
+
+.area {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 20px;
+  background: var(--card);
+  border-radius: 16px;
+  border: 1px solid var(--line);
+}
+
+/* Каталог */
+.head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  justify-content: center;
+  /* Центрируем карточки */
+  max-width: 1200px;
+  /* Не слишком широко */
+  margin: 0 auto;
+  /* По центру контейнера */
+  padding: 0 40px 0 80px;
+  /* Смещение вправо: больше слева (80px), меньше справа (40px) */
+}
+
+
+.book {
+  display: flex;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(18, 22, 34, .6);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.book:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, .3);
+  border-color: var(--accent);
+}
+
+.thumb {
+  width: 80px;
+  height: 110px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, .04);
+  flex-shrink: 0;
+}
+
+/* Читалка */
+.reader-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.reader {
+  padding: 24px 32px;
+  background: rgba(18, 22, 34, .75);
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  line-height: 1.8;
+  font-size: 1.1rem;
+  white-space: pre-wrap;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.reader p {
+  margin-bottom: 1.5em;
+}
+
+/* Модалка */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition);
+}
+
+.modal:not(.hidden) {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-card {
+  width: min(800px, 95%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--card);
+  border-radius: 20px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  transform: scale(0.95);
+  transition: transform var(--transition);
+}
+
+.modal:not(.hidden) .modal-card {
+  transform: scale(1);
+}
+
+.x {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: transparent;
+  border: 1px solid var(--line);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.x:hover {
+  background: rgba(255, 255, 255, .08);
+}
+
+.modal-body {
+  display: flex;
+  gap: 20px;
+}
+
+.cover {
+  width: 180px;
+  height: 260px;
+  border-radius: 16px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.modal-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.divider {
+  height: 1px;
+  background: var(--line);
+  margin: 16px 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.item {
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.item:hover {
+  background: rgba(167, 139, 250, .1);
+  border-color: var(--accent);
+}
+
+/* Тост */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 24px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.toast:not(.hidden) {
+  opacity: 1;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+  .modal-body {
+    flex-direction: column;
+  }
+
+  .cover {
+    width: 100%;
+    height: auto;
+    max-height: 400px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Боковая панель */
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 260px;
+  background: var(--card);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  z-index: 10;
+}
+
+.sidebar-brand {
+  font-weight: 800;
+  font-size: 1.4rem;
+  margin-bottom: 40px;
+}
+
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sidebar-item {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text);
+  font-size: 1rem;
+}
+
+.sidebar-item:hover,
+.sidebar-item.active {
+  background: rgba(167, 139, 250, .15);
+  color: var(--accent);
+}
+
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Основной контент сдвигается вправо */
+.main-content {
+  margin-left: 260px;
+  padding: 20px;
+}
+
+/* На мобильном — сайдбар выдвижной (добавим кнопку-гамбургер позже, если нужно) */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform var(--transition);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+/* Сворачиваемая боковая панель на hover */
+.sidebar {
+  width: 80px;
+  /* Свернутая ширина — только иконки */
+  overflow: hidden;
+  transition: width var(--transition);
+}
+
+.sidebar:hover {
+  width: 260px;
+  /* Полная ширина при наведении */
+}
+
+.sidebar-item {
+  white-space: nowrap;
+  /* Текст прячется, пока не наведёшь */
+  overflow: hidden;
+}
+
+.sidebar-item span {
+  /* Если есть иконки отдельно */
+  margin-right: 12px;
+}
+
+/* Центрирование карточек книг (не по краям) */
+.grid {
+  justify-content: center;
+  /* Карточки в центре */
+  grid-template-columns: repeat(auto-fill, minmax(260px, 300px));
+  /* Фиксированная ширина для уюта */
+}
+
+/* На мобильном — всегда свернутая или выдвижная (по желанию) */
+@media (max-width: 768px) {
+  .sidebar {
+    width: 60px;
+  }
+
+  .sidebar:hover {
+    width: 220px;
+  }
+
+  .main-content {
+    margin-left: 60px;
+  }
+}
+
+/* Модалка входа — минималистично как на remanga */
+.auth-card {
+  width: min(400px, 95%);
+  background: var(--card);
+  border-radius: 24px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-group .icon {
+  position: absolute;
+  left: 16px;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.input-group .input {
+  padding-left: 48px;
+  /* Место для иконки */
+  height: 56px;
+  border-radius: 16px;
+}
+
+.btn.primary.full {
+  height: 56px;
+  border-radius: 16px;
+  font-size: 1.1rem;
+}
+
+.center {
+  text-align: center;
+}
+
+.link {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Оверлей */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .7);
+  z-index: 25;
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Читалка • Уютное место для книг</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <!-- Боковая панель (всегда видна слева) -->
+  <aside class="sidebar">
+    <div class="brand sidebar-brand">📚 Читалка</div>
+
+    <nav class="sidebar-nav">
+      <button class="sidebar-item active" data-view="catalog"><span>📖</span> Каталог</button>
+      <button class="sidebar-item" data-view="profile"><span>👤</span> Профиль</button>
+      <button class="sidebar-item"><span>📌</span> Закладки</button>
+      <button class="sidebar-item"><span>🔔</span> Уведомления</button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <span class="pill" id="whoami">Гость</span>
+      <button class="btn ghost hidden" id="logoutBtn">Выйти</button>
+    </div>
+  </aside>
+
+  <!-- Основной контент справа от сайдбара -->
+  <main class="main-content">
+    <!-- Всё остальное (каталог, читалка, профиль) остаётся здесь -->
+  </main>
+
+  <!-- Каталог -->
+  <section class="view" id="view-catalog">
+    <div class="head">
+      <h1>Каталог книг</h1>
+      <div class="row">
+        <input class="input" id="searchInput" placeholder="Поиск по названию или автору..." />
+        <button class="btn" id="searchBtn">🔍</button>
+        <button class="btn primary hidden" id="addBookBtn">➕ Книга</button>
+      </div>
+    </div>
+    <div class="grid" id="catalogGrid"></div>
+  </section>
+
+  <!-- Читалка -->
+  <section class="view hidden" id="view-reader">
+    <div class="reader-head">
+      <button class="btn ghost" id="backBtn">← Назад</button>
+      <div>
+        <div class="muted" id="readerMeta"></div>
+        <h2 id="readerTitle">Глава</h2>
+      </div>
+      <div class="row">
+        <button class="btn ghost" id="prevBtn">←</button>
+        <button class="btn ghost" id="nextBtn">→</button>
+      </div>
+    </div>
+    <article class="reader" id="readerContent"></article>
+  </section>
+
+  <!-- Профиль -->
+ <section class="view hidden" id="view-profile">
+  <div class="auth-card card" style="margin: 24px auto;">
+    <h2 id="authModeTitle">Вход</h2>
+    <div class="muted">Один аккаунт — и ты читаешь как человек, а не как гость.</div>
+
+    <div class="auth-form">
+      <div class="input-group">
+        <span class="icon">✉️</span>
+        <input class="input" id="authEmail" placeholder="you@mail.com" autocomplete="email" />
+      </div>
+
+      <div class="input-group">
+        <span class="icon">🔒</span>
+        <input class="input" id="authPass" type="password" placeholder="Пароль" autocomplete="current-password" />
+      </div>
+
+      <button class="btn primary full" id="authSubmitBtn">Войти</button>
+
+      <div class="center muted">
+        <span id="authHint">Нет аккаунта?</span>
+        <span class="link" id="authToggleLink">Регистрация</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div>
+        <div class="muted" style="margin-bottom:10px;">Верификация (если требуется)</div>
+        <div class="row" style="gap:10px;">
+          <input class="input" id="verifyToken" placeholder="token..." style="flex:1;" />
+          <button class="btn" id="verifyBtn">Подтвердить</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <!-- Модалка книги -->
+  <div class="modal hidden" id="bookModal">
+    <div class="modal-card">
+      <button class="x" id="closeModal">×</button>
+
+      <div class="modal-body">
+        <img class="cover" id="mCover" src="" alt="">
+        <div class="modal-info">
+          <h2 id="mTitle"></h2>
+          <div class="muted" id="mAuthor"></div>
+          <p id="mDesc"></p>
+
+          <button class="btn primary" id="readBtn">Читать ♡</button>
+
+          <div class="divider"></div>
+          <h3>Оглавление</h3>
+          <div class="list" id="tocList"></div>
+
+          <!-- Админка -->
+          <div id="adminPanel" class="hidden">
+            <div class="divider"></div>
+            <h3>Управление</h3>
+
+            <label class="label">Название</label>
+            <input class="input" id="editTitle" />
+
+            <label class="label">Автор</label>
+            <input class="input" id="editAuthor" />
+
+            <label class="label">Описание</label>
+            <textarea class="input area" id="editDesc"></textarea>
+
+            <label class="label">Обложка URL</label>
+            <input class="input" id="editCover" placeholder="https://..." />
+
+            <div class="row gap">
+              <button class="btn primary" id="saveBookBtn">✔ Сохранить</button>
+              <button class="btn ghost" id="deleteBookBtn">🗑</button>
+            </div>
+
+            <div class="divider"></div>
+            <h3>➕ Глава</h3>
+            <label class="label">Название (не обязательно)</label>
+            <input class="input" id="newChapterTitle" placeholder="Глава 1" />
+            <label class="label">Текст</label>
+            <textarea class="input area" id="newChapterContent" placeholder="Вставьте текст..."></textarea>
+            <button class="btn primary" id="addChapterBtn">➕ Добавить</button>
+
+            <div class="list" id="adminChaptersList"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Тост -->
+  <div class="toast hidden" id="toast"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
